@@ -11,4 +11,4 @@ keywords = ["image", "jpg", "png", "resize"]
 [dependencies]
 image = "0.24.1"
 webp = "0.2.2"
-sha3 = "0.10.1"
+sha3 = "0.12.0"
