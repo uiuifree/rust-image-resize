@@ -4,7 +4,7 @@ use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::os::unix::fs::MetadataExt;
 use std::path::Path;
-use image::{ColorType, DynamicImage, ImageEncoder};
+use image::{DynamicImage, ExtendedColorType, ImageEncoder};
 use image::codecs::png::PngEncoder;
 use image::imageops::FilterType;
 use webp::Encoder;
@@ -91,7 +91,7 @@ impl ImageConvert {
         let img = self.image;
         let rgb8 = img.to_rgb8().to_vec();
         let mut buf = Vec::new();
-        let enc = PngEncoder::new(&mut buf).write_image(&rgb8, img.width(), img.height(), ColorType::Rgb8);
+        let enc = PngEncoder::new(&mut buf).write_image(&rgb8, img.width(), img.height(), ExtendedColorType::Rgb8);
         if enc.is_err() {
             return Err(());
         }
