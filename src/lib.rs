@@ -106,7 +106,7 @@ fn str_to_hash(value: &str) -> String {
     let mut hasher = Sha3_256::new();
     hasher.update(value.as_bytes());
     let result = hasher.finalize();
-    return format!("{:x}", result);
+    result.iter().map(|b| format!("{:02x}", b)).collect()
 }
 
 /// リサイズとwebp変換を一括で実行するメソッド
@@ -166,5 +166,18 @@ impl ImageFile {
             size: metadata.size() as u64,
             mine: "".to_string(),
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn str_to_hash_returns_sha3_256_hex() {
+        assert_eq!(
+            str_to_hash("./storage"),
+            "b7bc674e74131c5fdb48614e262ebb88e4411f6defa9d63bcd03fd632722d9d2"
+        );
     }
 }
